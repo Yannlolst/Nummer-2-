@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jenseitsvorstellungen der Griechen – Platzhalter-Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#E8ECF0; --surface:#F7F9FB; --text:#14202D; --muted:#4A5968;
+  --jade:#0B2A4A; --turq:#5BA8D6; --gold:#D9A441; --red:#8C2F39; --line:#C3CCD6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#09141F; --surface:#10233A; --text:#E4EAF1; --muted:#9FB1C4; --line:#24405E; --jade:#071A30;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{--bg:#09141F; --surface:#10233A; --text:#E4EAF1; --muted:#9FB1C4; --line:#24405E; --jade:#071A30; color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 Karla,system-ui,sans-serif}
+h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .6em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--jade);color:#F2F4F7}
+header.top nav{display:flex;gap:1.4rem;align-items:center;padding:.8rem 1.25rem;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:1100px;margin:auto}
+header.top .logo{font-family:"Rozha One",Georgia,serif;font-size:1.2rem;margin-right:auto;color:var(--gold);text-decoration:none}
+header.top a{text-decoration:none;font-weight:600;font-size:.95rem}
+header.top a:hover{color:var(--gold)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--jade);z-index:10}
+
+header.top button{background:none;border:0;color:inherit;font:600 .95rem Karla,system-ui,sans-serif;cursor:pointer;padding:.3rem 0}
+header.top button:hover,header.top button[aria-expanded="true"]{color:var(--gold)}
+button.dd::after{content:"";display:inline-block;margin-left:.5em;width:.4em;height:.4em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.panel{position:absolute;left:0;right:0;top:100%;background:var(--surface);color:var(--text);border-bottom:3px solid var(--gold);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.panel[hidden]{display:none}
+.panel div{max-width:1100px;margin:auto;padding:.4rem 1.25rem;display:flex;flex-wrap:wrap;gap:0 1.8rem}
+header.top .panel a{padding:.75rem 0;color:var(--text)}
+header.top .panel a:hover{color:inherit;text-decoration:underline}
+.sub{margin-top:2.5rem}
+header.top nav::-webkit-scrollbar{display:none}
+header.top nav>*{flex:none}
+header.top .logo{margin-right:1.2rem}
+.hero{background:var(--jade);color:#F2F4F7;padding:4rem 1.25rem 0;overflow:hidden}
+.hero .in{max-width:1100px;margin:auto;display:grid;gap:2rem;align-items:end}
+@media(min-width:800px){.hero .in{grid-template-columns:1fr 1.25fr}}
+.hero h1{font-size:clamp(2.8rem,9vw,5.8rem);color:#F2F4F7}
+.hero p{font-size:1.2rem;color:#C9D8E6}
+.btn{display:inline-block;background:var(--gold);color:#1A1608;font-weight:600;padding:.85rem 1.5rem;border-radius:2px;text-decoration:none}
+.btn:hover{background:#EBB95A}
+.hero svg{width:100%;height:auto;display:block;margin-bottom:-1px}
+.greca{height:32px;background:var(--red)}
+.greca svg{width:100%;height:100%;display:block}
+
+section{padding:4.5rem 1.25rem}
+.wrap{max-width:1100px;margin:auto}
+.alt{background:var(--surface)}
+
+.timeline{counter-reset:l;list-style:none;margin:2rem 0 0;padding:0 0 0 1.5rem;border-left:4px solid var(--turq)}
+.timeline li{position:relative;padding:0 0 1.8rem 1rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.5rem - 10px);top:.35rem;width:16px;height:16px;background:var(--gold);transform:rotate(45deg)}
+.timeline b{font-family:"Rozha One",Georgia,serif;font-weight:400;font-size:1.3rem;display:block}
+
+.cards{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}@media(min-width:800px){.cards{grid-template-columns:repeat(2,1fr)}}.cards article{background:var(--surface);padding:1.5rem}.cards h3{font-size:1.4rem}.cards .sym{width:96px;height:56px;margin-bottom:1rem}.alt .cards article{background:var(--bg)}.cols{display:grid;gap:2rem}
+@media(min-width:800px){.cards{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}@media(min-width:800px){.cards{grid-template-columns:repeat(2,1fr)}}.cards article{background:var(--surface);padding:1.5rem}.cards h3{font-size:1.4rem}.cards .sym{width:96px;height:56px;margin-bottom:1rem}.alt .cards article{background:var(--bg)}.cols{grid-template-columns:1fr 1fr}}
+.stone{border:2px solid var(--text);padding:1.5rem;background:var(--bg)}
+.gods{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2rem}
+@media(min-width:800px){.gods{grid-template-columns:repeat(3,1fr)}}
+.gods article{background:var(--surface);padding:1.5rem}
+.gods h3{font-size:1.4rem}
+.gods .sym{width:96px;height:56px;margin-bottom:1rem}
+.quote{background:var(--red);color:#FFF3E8;text-align:center}
+.quote p{font-family:"Rozha One",Georgia,serif;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.25;margin:0 auto 1rem;max-width:30ch}
+footer{background:var(--jade);color:#C9D8E6;padding:2.5rem 1.25rem;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Hauptnavigation">
+    <a class="logo" href="#top">Jenseits</a>
+    <button class="dd" type="button" aria-expanded="false" data-m="m1">Todesprozess</button>
+    <button class="dd" type="button" aria-expanded="false" data-m="m3">Reise</button>
+    <button class="dd" type="button" aria-expanded="false" data-m="m2">Bereiche</button>
+  </nav>
+  <div class="panel" id="m1" hidden><div>
+    <a href="#moiren">Moiren</a><a href="#thanatos">Thanatos</a><a href="#keren">Keren</a><a href="#bestattung">Bestattung</a>
+  </div></div>
+  <div class="panel" id="m3" hidden><div>
+    <a href="#transport">Transport</a><a href="#charon">Charon</a><a href="#kerberos">Kerberos</a><a href="#richter">Richter</a>
+  </div></div>
+  <div class="panel" id="m2" hidden><div>
+    <a href="#asphodeloswiesen">Asphodeloswiesen</a><a href="#elysion">Elysion</a><a href="#tartaros">Tartaros</a><a href="#unterwelt">Restliche Unterwelt</a>
+  </div></div>
+</header>
+<main id="top">
+<div class="hero">
+  <div class="in">
+    <div>
+      <h1>Das Reich der Toten</h1>
+      <p>Platzhaltertext: Im antiken Griechenland führte der Tod die Seele über einen Fluss in die Unterwelt, wo ihr Schicksal über ihren Aufenthaltsort entschied.</p>
+      <p><a class="btn" href="#todesprozess">Zum Todesprozess</a></p>
+    </div>
+    <svg viewBox="16 36 368 224" role="img" aria-label="Fährmann Charon bringt Seelen im Boot über den Fluss der Unterwelt">
+      <defs>
+        <clipPath id="cArch"><path d="M24 260 V112 C24 24 376 24 376 112 V260Z"/></clipPath>
+        <linearGradient id="gGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4F7F"/><stop offset="1" stop-color="#9CCBE6"/></linearGradient>
+        <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6F9F"/><stop offset="1" stop-color="#061629"/></linearGradient>
+        <radialGradient id="gLamp"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+      </defs>
+      
+      <g clip-path="url(#cArch)">
+        <rect x="24" y="0" width="352" height="260" fill="url(#gGlow)"/>
+        <g fill="#0E2B45">
+          <rect x="24" y="148" width="352" height="14"/>
+          <path d="M60 150 L67 100 L74 150Z M84 150 L89 118 L94 150Z M318 150 L326 96 L334 150Z M342 150 L347 120 L352 150Z M296 150 L300 124 L304 150Z"/>
+        </g>
+        <rect x="24" y="158" width="352" height="110" fill="url(#gWater)"/>
+        <g stroke="#9CCBE6" stroke-width="2" stroke-linecap="round" opacity=".4">
+          <path d="M50 172 H110 M240 168 H330 M70 200 H150 M250 222 H350 M120 236 H200"/>
+        </g>
+        <ellipse cx="306" cy="212" rx="30" ry="5" fill="#FFD98A" opacity=".35"/>
+        <path d="M110 66 L192 232" stroke="#C9B58A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M88 168 C96 198 130 206 200 206 C270 206 304 198 312 168 C290 184 260 188 200 188 C140 188 110 184 88 168Z" fill="#5A2B2F"/>
+        <path d="M88 168 C110 184 140 188 200 188 C260 188 290 184 312 168" fill="none" stroke="#D9A441" stroke-width="2"/>
+        <path d="M312 168 C320 156 318 148 310 142" fill="none" stroke="#5A2B2F" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="306" cy="152" r="34" fill="url(#gLamp)"/>
+        <rect x="302" y="146" width="8" height="12" rx="2" fill="#FFD98A"/>
+        <path d="M118 188 L124 114 C126 102 146 102 148 114 L156 188Z" fill="#16283C" stroke="#3E5F82" stroke-width="1.5"/>
+        <path d="M121 112 C121 90 151 90 151 112 C151 120 121 120 121 112Z" fill="#16283C" stroke="#3E5F82" stroke-width="1.5"/>
+        <ellipse cx="136" cy="109" rx="6" ry="7" fill="#050F1C"/>
+        <circle cx="134" cy="108" r="1.2" fill="#BFE3F2"/><circle cx="139" cy="108" r="1.2" fill="#BFE3F2"/>
+        <path d="M146 128 L152 152" stroke="#16283C" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#E4EEF5" opacity=".92">
+          <path d="M200 188 V172 C200 160 216 160 216 172 V188 L212 184 L208 188 L204 184Z"/>
+          <path d="M236 188 V170 C236 157 254 157 254 170 V188 L249.5 184 L245 188 L240.5 184Z"/>
+          <path d="M170 188 V174 C170 163 184 163 184 174 V188 L180.5 184.5 L177 188 L173.5 184.5Z"/>
+          <path d="M270 188 V172 C270 160 286 160 286 172 V188 L282 184 L278 188 L274 184Z"/>
+        </g>
+        <g fill="#0B2A4A"><circle cx="205" cy="172" r="1.5"/><circle cx="211" cy="172" r="1.5"/><circle cx="242" cy="170" r="1.5"/><circle cx="248" cy="170" r="1.5"/><circle cx="174.5" cy="175" r="1.4"/><circle cx="179.5" cy="175" r="1.4"/><circle cx="275" cy="174" r="1.5"/><circle cx="281" cy="174" r="1.5"/></g>
+      </g>
+      <path d="M24 260 V112 C24 24 376 24 376 112 V260" fill="none" stroke="#D9A441" stroke-width="3"/>
+    </svg>
+  </div>
+</div>
+<div class="greca" aria-hidden="true">
+  <svg preserveAspectRatio="none"><defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 29 H32 M5 29 V5 H27 V21 H13 V13 H19" fill="none" stroke="#D9A441" stroke-width="3" stroke-linecap="square"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+</div>
+
+<section id="todesprozess">
+  <div class="wrap">
+    <h2>Todesprozess</h2>
+    <p>Platzhaltertext: Wie kam der Tod zu den Menschen? Die Griechen sahen dahinter Schicksalsmächte, einen Todesgott und dämonische Todesgeister.</p>
+    <div class="gods">
+      <article id="moiren">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M2 30 C14 6 26 54 38 30 S50 28 62 29" stroke="#D9A441" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M64 36 C68 42 62 46 66 52" stroke="#D9A441" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#5BA8D6" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M52 12 L86 44 M52 44 L86 12"/><circle cx="90" cy="48" r="5.5"/><circle cx="90" cy="8" r="5.5"/></g></svg>
+        <h3>Moiren</h3><p>Platzhalter: Die drei Schicksalsgöttinnen spinnen, messen und durchtrennen den Lebensfaden.</p>
+      </article>
+      <article id="thanatos">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M14 4 V54" stroke="#5BA8D6" stroke-width="3"/><path d="M14 6 C34 0 52 8 60 24 C46 14 30 14 14 18Z" fill="#5BA8D6"/><path d="M62 54 C54 54 54 42 62 36 H82 C90 42 90 54 82 54Z" fill="#D9A441"/><path d="M62 36 L66 30 H78 L82 36Z" fill="#D9A441"/><path d="M63 36 H81" stroke="#0B2A4A" stroke-width="2"/><path d="M70 27 V13 C70 3 90 3 90 13 V27 L85.5 22.5 L80 27 L74.5 22.5Z" fill="#F2F4F7" stroke="#5BA8D6" stroke-width="2"/><circle cx="76.5" cy="13" r="1.8" fill="#0B2A4A"/><circle cx="83.5" cy="13" r="1.8" fill="#0B2A4A"/></svg>
+        <h3>Thanatos</h3><p>Platzhalter: Personifikation des sanften Todes, Bruder des Schlafes Hypnos.</p>
+      </article>
+      <article id="keren">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M46 28 C38 6 16 6 6 18 C14 18 18 24 20 32 C28 28 38 30 46 38Z" fill="#8C2F39"/><g transform="translate(96 0) scale(-1 1)"><path d="M46 28 C38 6 16 6 6 18 C14 18 18 24 20 32 C28 28 38 30 46 38Z" fill="#8C2F39"/></g><path d="M41 24 H55 L57 52 H39Z" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><circle cx="48" cy="17" r="7" fill="#F2F4F7"/><circle cx="45.5" cy="16" r="1.3" fill="#8C2F39"/><circle cx="50.5" cy="16" r="1.3" fill="#8C2F39"/></svg>
+        <h3>Keren</h3><p>Platzhalter: Todesgeister, die besonders auf Schlachtfeldern die Gefallenen holen.</p>
+      </article>
+    </div>
+    <div class="sub stone" id="bestattung">
+      <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M18 8 H34 V13 C46 17 48 34 38 42 L36 50 H16 L14 42 C4 34 6 17 18 13Z" fill="#5BA8D6"/><circle cx="70" cy="30" r="15" fill="#D9A441"/><circle cx="70" cy="30" r="9" fill="none" stroke="#0B2A4A" stroke-width="2"/></svg>
+      <h3>Bestattung</h3>
+      <p>Platzhalter: Aufbahrung des Toten, Trauerzug und Beisetzung. Eine Münze im Mund sollte die Überfahrt bei Charon bezahlen. Ohne ordentliche Bestattung fand die Seele keine Ruhe.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reise" class="alt">
+  <div class="wrap">
+    <h2>Reise</h2>
+    <p>Platzhaltertext: Der Weg der Seele führt vom Sterbebett bis vor die Richter der Unterwelt. Hier folgen die vier Stationen der Reise.</p>
+    <div class="cards">
+      <article id="transport">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M47 12 C38 2 24 4 14 10 C24 10 30 14 36 22 C40 20 44 20 47 22Z" fill="#5BA8D6"/><g transform="translate(96 0) scale(-1 1)"><path d="M47 12 C38 2 24 4 14 10 C24 10 30 14 36 22 C40 20 44 20 47 22Z" fill="#5BA8D6"/></g><path d="M48 10 V54" stroke="#D9A441" stroke-width="3"/><circle cx="48" cy="8" r="3.5" fill="#D9A441"/><path d="M48 22 C60 26 60 32 48 36 C36 40 36 46 48 50 M48 22 C36 26 36 32 48 36 C60 40 60 46 48 50" stroke="#F2F4F7" stroke-width="2.2" fill="none"/></svg>
+        <h3>Transport in die Unterwelt</h3><p>Platzhalter: Hermes, der Seelengeleiter, führt die Toten zum Eingang des Totenreiches.</p>
+      </article>
+      <article id="charon">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M60 4 L78 52" stroke="#C9B58A" stroke-width="3" stroke-linecap="round"/><path d="M6 38 C12 50 28 53 46 53 C64 53 80 50 88 36 C76 42 62 44 46 44 C30 44 18 42 6 38Z" fill="#8C2F39"/><path d="M28 42 L31 20 C32 10 44 10 45 20 L48 42Z" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><ellipse cx="38" cy="17" rx="4" ry="5" fill="#050F1C"/><circle cx="85" cy="26" r="9" fill="#FFD98A" opacity=".5"/><rect x="83" y="22" width="4" height="7" fill="#FFD98A"/></svg>
+        <h3>Charon</h3><p>Platzhalter: Der Fährmann setzt die Seelen über Acheron und Styx, wenn sie die Münze zahlen.</p>
+      </article>
+      <article id="kerberos">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M10 54 C12 40 30 38 48 40 C66 38 84 40 86 54Z" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><circle cx="22" cy="28" r="10" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><path d="M13 24 L11 14 L19 19Z M31 24 L33 14 L25 19Z" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><circle cx="18" cy="26" r="1.8" fill="#D9A441"/><circle cx="26" cy="26" r="1.8" fill="#D9A441"/><ellipse cx="22" cy="33" rx="4.5" ry="3" fill="#050F1C"/><circle cx="48" cy="22" r="10" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><path d="M39 18 L37 8 L45 13Z M57 18 L59 8 L51 13Z" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><circle cx="44" cy="20" r="1.8" fill="#D9A441"/><circle cx="52" cy="20" r="1.8" fill="#D9A441"/><ellipse cx="48" cy="27" rx="4.5" ry="3" fill="#050F1C"/><circle cx="74" cy="28" r="10" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><path d="M65 24 L63 14 L71 19Z M83 24 L85 14 L77 19Z" fill="#16283C" stroke="#5BA8D6" stroke-width="1.5"/><circle cx="70" cy="26" r="1.8" fill="#D9A441"/><circle cx="78" cy="26" r="1.8" fill="#D9A441"/><ellipse cx="74" cy="33" rx="4.5" ry="3" fill="#050F1C"/></svg>
+        <h3>Kerberos</h3><p>Platzhalter: Der dreiköpfige Hund bewacht das Tor. Er lässt jeden hinein, aber niemanden hinaus.</p>
+      </article>
+      <article id="richter">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M48 8 V50 M34 52 H62" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/><path d="M16 14 H80" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="8" r="3.5" fill="#D9A441"/><path d="M16 14 L8 32 M16 14 L28 32 M80 14 L68 32 M80 14 L88 32" stroke="#F2F4F7" stroke-width="1.8"/><path d="M6 32 H30 C28 42 8 42 6 32Z M66 32 H90 C88 42 68 42 66 32Z" fill="#5BA8D6"/></svg>
+        <h3>Richter</h3><p>Platzhalter: Minos, Rhadamanthys und Aiakos entscheiden, in welchen Bereich die Seele gelangt.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="bereiche">
+  <div class="wrap">
+    <h2>Bereiche</h2>
+    <p>Platzhaltertext: Die meisten Seelen gelangten an einen unspektakulären Ort, nur wenige in Paradies oder Strafe.</p>
+    <div class="cards">
+      <article id="asphodeloswiesen">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M22 54 V8" stroke="#5BA8D6" stroke-width="2.5"/><path d="M22 46 C12 44 10 38 10 34 M22 50 C32 48 34 42 34 38" stroke="#5BA8D6" stroke-width="2" fill="none"/><circle cx="19" cy="11" r="3" fill="#F2F4F7"/><circle cx="25" cy="14" r="3" fill="#F2F4F7"/><circle cx="19" cy="17" r="3" fill="#F2F4F7"/><circle cx="25" cy="20" r="3" fill="#F2F4F7"/><circle cx="19" cy="23" r="3" fill="#F2F4F7"/><circle cx="25" cy="26" r="3" fill="#F2F4F7"/><circle cx="19" cy="29" r="3" fill="#F2F4F7"/><circle cx="25" cy="32" r="3" fill="#F2F4F7"/><circle cx="19" cy="35" r="3" fill="#F2F4F7"/><circle cx="25" cy="38" r="3" fill="#F2F4F7"/><path d="M48 54 V4" stroke="#5BA8D6" stroke-width="2.5"/><path d="M48 46 C38 44 36 38 36 34 M48 50 C58 48 60 42 60 38" stroke="#5BA8D6" stroke-width="2" fill="none"/><circle cx="45" cy="7" r="3" fill="#F2F4F7"/><circle cx="51" cy="10" r="3" fill="#F2F4F7"/><circle cx="45" cy="13" r="3" fill="#F2F4F7"/><circle cx="51" cy="16" r="3" fill="#F2F4F7"/><circle cx="45" cy="19" r="3" fill="#F2F4F7"/><circle cx="51" cy="22" r="3" fill="#F2F4F7"/><circle cx="45" cy="25" r="3" fill="#F2F4F7"/><circle cx="51" cy="28" r="3" fill="#F2F4F7"/><circle cx="45" cy="31" r="3" fill="#F2F4F7"/><circle cx="51" cy="34" r="3" fill="#F2F4F7"/><circle cx="45" cy="37" r="3" fill="#F2F4F7"/><circle cx="51" cy="40" r="3" fill="#F2F4F7"/><circle cx="45" cy="43" r="3" fill="#F2F4F7"/><circle cx="51" cy="46" r="3" fill="#F2F4F7"/><path d="M74 54 V12" stroke="#5BA8D6" stroke-width="2.5"/><path d="M74 46 C64 44 62 38 62 34 M74 50 C84 48 86 42 86 38" stroke="#5BA8D6" stroke-width="2" fill="none"/><circle cx="71" cy="15" r="3" fill="#F2F4F7"/><circle cx="77" cy="18" r="3" fill="#F2F4F7"/><circle cx="71" cy="21" r="3" fill="#F2F4F7"/><circle cx="77" cy="24" r="3" fill="#F2F4F7"/><circle cx="71" cy="27" r="3" fill="#F2F4F7"/><circle cx="77" cy="30" r="3" fill="#F2F4F7"/><circle cx="71" cy="33" r="3" fill="#F2F4F7"/><circle cx="77" cy="36" r="3" fill="#F2F4F7"/></svg>
+        <h3>Asphodeloswiesen</h3><p>Platzhalter: Die graue Wiese, auf der die gewöhnlichen Schatten wandeln.</p>
+      </article>
+      <article id="elysion">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><g stroke="#D9A441" stroke-width="3" stroke-linecap="round"><path d="M65.0 24.0 L71.0 24.0"/><path d="M60.0 36.0 L64.3 40.3"/><path d="M48.0 41.0 L48.0 47.0"/><path d="M36.0 36.0 L31.7 40.3"/><path d="M31.0 24.0 L25.0 24.0"/><path d="M36.0 12.0 L31.7 7.7"/><path d="M48.0 7.0 L48.0 1.0"/><path d="M60.0 12.0 L64.3 7.7"/></g><circle cx="48" cy="24" r="12" fill="#D9A441"/><path d="M4 46 Q26 34 48 44 T92 44 V56 H4Z" fill="#5BA8D6"/></svg>
+        <h3>Elysion</h3><p>Platzhalter: Ort der Glückseligkeit für Helden und Gerechte.</p>
+      </article>
+      <article id="tartaros">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><path d="M6 16 H90 L70 54 H26Z" fill="#16283C" stroke="#5BA8D6" stroke-width="2"/><path d="M28 50 C22 38 34 34 32 22 C44 28 46 40 40 50Z" fill="#8C2F39"/><path d="M46 52 C38 38 54 32 50 18 C64 26 66 42 58 52Z" fill="#D9A441"/><path d="M60 50 C56 42 64 40 64 32 C72 38 72 46 68 50Z" fill="#8C2F39"/></svg>
+        <h3>Tartaros</h3><p>Platzhalter: Tiefster Abgrund, in dem Frevler ihre Strafe erleiden.</p>
+      </article>
+      <article id="unterwelt">
+        <svg class="sym" viewBox="0 0 96 56" aria-hidden="true"><g fill="none" stroke="#D9A441" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 24 V54 M32 6 V18 C32 28 64 28 64 18 V6"/></g><path d="M32 2 L28 10 H36Z M64 2 L60 10 H68Z" fill="#D9A441"/></svg>
+        <h3>Restliche Unterwelt</h3><p>Platzhalter: Weitere Orte und Gestalten des Totenreiches.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Projekt Jenseitsvorstellungen der Griechen – Platzhalter</span>
+    <span><a href="#top">Nach oben</a> · Impressum · Kontakt</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.dd');
+  function closeAll(){btns.forEach(function(b){b.setAttribute('aria-expanded','false');document.getElementById(b.dataset.m).hidden=true;});}
+  btns.forEach(function(b){b.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=b.getAttribute('aria-expanded')==='true';
+    closeAll();
+    if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.dataset.m).hidden=false;}
+  });});
+  document.addEventListener('click',function(e){if(!e.target.closest('header.top')||e.target.closest('.panel a')||e.target.closest('nav a'))closeAll();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+})();
+</script>
+</body>
+</html>
